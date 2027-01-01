@@ -1,7 +1,164 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Veterinary Forensics Legislation Searchable Tracker</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 1.5rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.85rem;
+      color: #0f172a;
+    }
+
+    header h2 {
+      margin: 0 0 1.25rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .filters input,
+    .filters select {
+      padding: 0.6rem 0.85rem;
+      font-size: 0.95rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    .filters input {
+      flex: 1 1 260px;
+    }
+
+    .filters select {
+      flex: 0 0 auto;
+      min-width: 140px;
+      cursor: pointer;
+    }
+
+    .filters input:focus,
+    .filters select:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 1px;
+      border-color: #2563eb;
+    }
+
+    main#card {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: 1.25rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    main#card > .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    main#card > .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    main#card > .card h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: #0f172a;
+    }
+
+    main#card > .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    /* Status badge (3rd <p> inside each card) */
+    main#card > .card p:nth-of-type(3) {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 0.25rem;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+    }
+
+    main#card > .card[data-status="Passed"] p:nth-of-type(3) {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    main#card > .card[data-status="Rejected"] p:nth-of-type(3) {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    main#card > .card a {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+      align-self: flex-start;
+    }
+
+    main#card > .card a:hover {
+      text-decoration: underline;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #64748b;
+      background-color: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      margin: 0;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -9,7 +166,7 @@
     <h2>Static Searchable Tracker (Futurekind 2026)</h2>
     <div class="filters">
       <input type="text" id="input" placeholder="Search...">
-      <select id="filter" > 
+      <select id="filter">
         <option value="All">All</option>
         <option value="Passed">Passed</option>
         <option value="Rejected">Rejected</option>
@@ -17,7 +174,7 @@
     </div>
   </header>
   <main id="card" class="card">
-    
+
         <div class="card" data-status="Passed">
             <h2>Motion 86: Crown Education on the Violence Link (Private Member's Motion: MPP Effie Triantafilopoulos)</h2>
             <p>Legislative Assembly of Ontario</p> 
@@ -25,7 +182,7 @@
             <p>Passed</p>
             <a href="https://www.ola.org/en/legislative-business/house-documents/parliament-44/session-1/2026-11-18/hansard-1" target="_blank">View Source</a>
         </div>
-    
+
         <div class="card" data-status="Passed">
             <h2>Bill C-16: Protecting Victims Act (3rd Reading / Royal Assent)</h2>
             <p>Parliament of Canada (Senate & House of Commons)</p> 
@@ -33,7 +190,7 @@
             <p>Passed</p>
             <a href="https://www.parl.ca/legisinfo/en/bill/45-1/c-16" target="_blank">View Source</a>
         </div>
-    
+
         <div class="card" data-status="Passed">
             <h2>Bill 136: Provincial Animal Welfare Services Act, 2019 (3rd Reading / Royal Assent)</h2>
             <p>Legislative Assembly of Ontario</p> 
@@ -41,7 +198,7 @@
             <p>Passed</p>
             <a href="https://www.ola.org/en/legislative-business/bills/parliament-42/session-1/bill-136" target="_blank">View Source</a>
         </div>
-    
+
         <div class="card" data-status="Passed">
             <h2>Bill 54: An Act to improve the legal situation of animals (3rd Reading)</h2>
             <p>National Assembly of Quebec</p> 
@@ -49,7 +206,7 @@
             <p>Passed</p>
             <a href="https://www.assnat.qc.ca/en/travaux-parlementaires/projets-loi/projet-loi-54-41-1.html?appelant=MC" target="_blank">View Source</a>
         </div>
-    
+
         <div class="card" data-status="Passed">
             <h2>Bill S5023A / A5823A: Mandatory Veterinary Reporting of Animal Cruelty</h2>
             <p>New York State Legislature (Senate & Assembly)</p> 
@@ -57,7 +214,7 @@
             <p>Passed</p>
             <a href="https://www.nysenate.gov/legislation/bills/2021/S5023" target="_blank">View Source</a>
         </div>
-    
+
         <div class="card" data-status="Passed">
             <h2>LD 1442 (HP 1054): An Act To Provide for Court-appointed Advocates for Justice in Animal Cruelty Cases ("Franky's Law")</h2>
             <p>Maine Legislature (House & Senate)</p> 
@@ -65,7 +222,7 @@
             <p>Passed</p>
             <a href="https://www.mainelegislature.org/legis/bills/bills_129th/billtexts/HP105401.asp" target="_blank">View Source</a>
         </div>
-    
+
         <div class="card" data-status="Rejected">
             <h2>Bill C-246: Modernizing Animal Protections Act (2nd Reading Vote No. 120)</h2>
             <p>House of Commons of Canada</p> 
@@ -73,7 +230,7 @@
             <p>Rejected</p>
             <a href="https://www.parl.ca/legisinfo/en/bill/42-1/c-246" target="_blank">View Source</a>
         </div>
-    
+
         <div class="card" data-status="Rejected">
             <h2>Bill C-332: An Act to amend the Criminal Code (coercive control of intimate partner) (Died on Order Paper at Dissolution)</h2>
             <p>Senate of Canada</p> 
@@ -81,7 +238,7 @@
             <p>Rejected</p>
             <a href="https://www.parl.ca/legisinfo/en/bill/44-1/c-332" target="_blank">View Source</a>
         </div>
-    
+
         <div class="card" data-status="Rejected">
             <h2>Bill C-16 Report Stage Amendment (Motion No. 1)</h2>
             <p>House of Commons of Canada</p> 
@@ -89,7 +246,7 @@
             <p>Rejected</p>
             <a href="https://www.parl.ca/legisinfo/en/bill/45-1/c-16" target="_blank">View Source</a>
         </div>
-    
+
         <div class="card" data-status="Passed">
             <h2>House Bill 07-1261: Mandatory Veterinary Reporting of Suspected Animal Cruelty (Colo. Rev. Stat. § 12-315-120)</h2>
             <p>Colorado General Assembly</p> 
@@ -97,8 +254,42 @@
             <p>Passed</p>
             <a href="https://law.justia.com/codes/colorado/title-12/health-care-professions-and-occupations/article-315/part-1/section-12-315-120/" target="_blank">View Source</a>
         </div>
-    
+
   </main>
-  <script src="app.js"></script>
+  <script>
+    const searchInput = document.getElementById('input');
+    const statusFilter = document.getElementById('filter');
+    const container = document.getElementById('card');
+    const cards = Array.from(container.querySelectorAll(':scope > .card'));
+
+    const emptyMessage = document.createElement('p');
+    emptyMessage.className = 'no-results';
+    emptyMessage.textContent = 'No matching legislation found.';
+    emptyMessage.style.display = 'none';
+    container.appendChild(emptyMessage);
+
+    function filterCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedStatus = statusFilter.value;
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        const status = card.dataset.status || '';
+
+        const matchesSearch = text.includes(query);
+        const matchesStatus = selectedStatus === 'All' || status === selectedStatus;
+        const isVisible = matchesSearch && matchesStatus;
+
+        card.style.display = isVisible ? '' : 'none';
+        if (isVisible) visibleCount++;
+      });
+
+      emptyMessage.style.display = visibleCount === 0 ? '' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    statusFilter.addEventListener('change', filterCards);
+  </script>
 </body>
 </html>
