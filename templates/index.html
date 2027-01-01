@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<head>
+  <link rel="stylesheet" href="style.css">
+  <title>Veterinary Forensics Searchable Tracker</title>
+</head>
+<body>
+  <header>
+    <h1>Veterinary Forensics</h1>
+    <h2>Searchable Tracker</h2>
+    <div class="filters">
+      <input type="text" id="input" placeholder="Search...">
+      <select id="filter" > 
+        <option value="All">All</option>
+        <option value="Passed">Passed</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+  </header>
+  <main id="card" class="card">
+    {{range .}}
+        <div class="card" data-status="{{.Status}}">
+            <h2>{{.MotionName}}</h2>
+            <p>{{.VotingBody}}</p> 
+            <p>{{.Date}}</p>
+            <p>{{.Status}}</p>
+            <a href="{{.Source}}" target="_blank">View Source</a>
+        </div>
+    {{end}}
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
